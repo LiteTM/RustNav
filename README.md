@@ -11,8 +11,7 @@
 [![PHP](https://img.shields.io/badge/PHP-8-ff8700?logo=php&logoColor=white)](https://www.php.net/)
 [![PocketMine-MP](https://img.shields.io/badge/PocketMine--MP-5-ff8700)](https://github.com/pmmp/PocketMine-MP)
 [![Requires](https://img.shields.io/badge/requires-RustBridge-ff8700)](#requirements)
-[![RustCL](https://img.shields.io/badge/RustCL-1.0.4-3fb950)](https://github.com/LiteTM/RustCL)
-[![Version](https://img.shields.io/badge/version-1.0.0-555)](plugin.yml)
+
 
 </div>
 
