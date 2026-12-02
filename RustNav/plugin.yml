@@ -1,0 +1,11 @@
+name: RustNav
+main: rustcl\nav\RustNav
+version: 1.0.0
+api: 5.0.0
+author: RustCL
+description: Server navigator compass for RustCL networks.
+softdepend: [RustBridge, RustBridgeLBF]
+permissions:
+  rustnav.use:
+    default: true
+    description: Get the navigator compass and use it
