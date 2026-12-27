@@ -1,0 +1,12 @@
+# Icons of the menu buttons: a texture path from the game or a resource pack, or an https:// link to a picture.
+# Use "" for a button without an icon.
+# With RustCL 1.0.10 or newer, pick the icons in the web panel (Navigator) instead. An icon picked there is used first
+# and shows up without a restart.
+icons:
+  # Game modes that are not listed under "modes"
+  mode: textures/items/nether_star
+  server: textures/items/blaze_powder
+  back: textures/items/arrow
+  # One icon per game mode. The name is the name of the RustCL template, upper and lower case do not matter.
+  modes:
+    Lobby: textures/items/compass_item

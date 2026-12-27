@@ -1,6 +1,6 @@
 name: RustNav
 main: rustcl\nav\RustNav
-version: 1.0.0
+version: 1.0.5
 api: 5.0.0
 author: RustCL
 description: Server navigator compass for RustCL networks.

@@ -18,6 +18,6 @@ final class RustNav extends PluginBase{
 			return;
 		}
 		$network = new Network($bridge);
-		$this->getServer()->getPluginManager()->registerEvents(new NavListener(new Menus($network)), $this);
+		$this->getServer()->getPluginManager()->registerEvents(new NavListener(new Menus($network, new Icons($this->getConfig()->get("icons", [])))), $this);
 	}
 }

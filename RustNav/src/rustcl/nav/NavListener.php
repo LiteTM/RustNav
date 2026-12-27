@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace rustcl\nav;
 
+use pocketmine\event\block\BlockBreakEvent;
+use pocketmine\event\entity\EntityDamageEvent;
 use pocketmine\event\inventory\InventoryTransactionEvent;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerDeathEvent;
@@ -12,6 +14,7 @@ use pocketmine\event\player\PlayerItemUseEvent;
 use pocketmine\event\player\PlayerJoinEvent;
 use pocketmine\event\player\PlayerRespawnEvent;
 use pocketmine\item\Item;
+use pocketmine\player\Player;
 
 final class NavListener implements Listener{
 	public function __construct(private Menus $menus){}
@@ -43,6 +46,16 @@ final class NavListener implements Listener{
 				$event->cancel();
 				return;
 			}
+		}
+	}
+
+	public function onBreak(BlockBreakEvent $event) : void{
+		$event->cancel();
+	}
+
+	public function onDamage(EntityDamageEvent $event) : void{
+		if($event->getEntity() instanceof Player){
+			$event->cancel();
 		}
 	}
 

@@ -13,8 +13,13 @@ final class MenuForm implements Form{
 
 	public function __construct(private string $title, private string $text = ""){}
 
-	public function button(string $label, \Closure $then) : self{
-		$this->buttons[] = [$label, $then];
+	/** @param string $icon texture path or URL, empty for none */
+	public function button(string $title, string $subtitle, string $icon, \Closure $then) : self{
+		$button = ["text" => ButtonText::of($title, $subtitle)];
+		if($icon !== ""){
+			$button["image"] = ["type" => preg_match('#^https?://#i', $icon) === 1 ? "url" : "path", "data" => $icon];
+		}
+		$this->buttons[] = [$button, $then];
 		return $this;
 	}
 
@@ -23,7 +28,7 @@ final class MenuForm implements Form{
 			"type" => "form",
 			"title" => $this->title,
 			"content" => $this->text,
-			"buttons" => array_map(fn(array $b) => ["text" => $b[0]], $this->buttons),
+			"buttons" => array_map(fn(array $b) => $b[0], $this->buttons),
 		];
 	}
 

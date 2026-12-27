@@ -23,12 +23,23 @@ final class Network{
 			$out[] = [
 				"name" => (string) $name,
 				"maintenance" => ($template["maintenance"] ?? false) === true,
+				// picked in the web panel (RustCL 1.0.9 and newer), empty when nothing was picked
+				"icon" => is_string($template["icon"] ?? null) ? $template["icon"] : "",
 				"servers" => count($servers),
 				"players" => array_sum(array_column($servers, "players")),
 			];
 		}
 		usort($out, fn(array $a, array $b) => strcasecmp($a["name"], $b["name"]));
 		return $out;
+	}
+
+	/**
+	 * What the web panel sets for the whole menu, empty when nothing was set: the icons "server" and "back"
+	 * (RustCL 1.0.10 and newer), the titles "title" and "modeTitle" (1.0.11 and newer).
+	 */
+	public function picked(string $key) : string{
+		$value = $this->bridge->templates[$this->bridge->getTemplateName()]["navigator"][$key] ?? null;
+		return is_string($value) ? $value : "";
 	}
 
 	public function isMaintenance(string $template) : bool{
